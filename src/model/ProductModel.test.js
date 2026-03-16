@@ -1,20 +1,17 @@
-import { describe, it, expect, beforeEach, vi } from 'vitest'
-import { ProductModel } from './ProductModel'
-
+import { describe, it, expect, beforeEach, vi } from 'vitest';
+import { ProductModel } from './ProductModel';
 
 describe('ProductModel', () => {
     let storageMock;
     let productInstance;
 
-
     beforeEach(() => {
         storageMock = {
             addProduct: vi.fn(),
-            findAll: () => [],
-        }
+            findAll: () => []
+        };
         productInstance = new ProductModel(storageMock);
     });
-
 
     it('should throw error when product name is empty', () => {
         // 1. ARRANGE
@@ -24,7 +21,7 @@ describe('ProductModel', () => {
         // Pasamos una función al expect, NO ejecutamos la función nosotros
         expect(() => {
             productInstance.addProduct(mockProduct);
-        }).toThrow("Valid name must be provided.");
+        }).toThrow('Valid name must be provided.');
     });
 
     it('should throw an error when price is negative', () => {
@@ -36,7 +33,7 @@ describe('ProductModel', () => {
         // 3. OBSERVAR
         expect(() => {
             productInstance.addProduct(mockProduct);
-        }).toThrow("Price must be positive.");
+        }).toThrow('Price must be positive.');
     });
 
     it('should throw an error when category is empty', () => {
@@ -45,11 +42,10 @@ describe('ProductModel', () => {
 
         // 2. ACTUAR
 
-
         // 3. OBSERVAR
         expect(() => {
             productInstance.addProduct(mockProduct);
-        }).toThrow("Category must be provided.");
+        }).toThrow('Category must be provided.');
     });
 
     it('should call storage.save when a valid product is added', () => {
@@ -60,8 +56,6 @@ describe('ProductModel', () => {
         productInstance.addProduct(mockProduct);
 
         // 3. OBSERVAR
-        expect(storageMock.addProduct).toHaveBeenCalledWith(mockProduct)
+        expect(storageMock.addProduct).toHaveBeenCalledWith(mockProduct);
     });
-
-
-})
+});

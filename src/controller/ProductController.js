@@ -4,14 +4,13 @@ export class ProductController {
         this.view = view;
     }
 
-
     addProduct(product) {
         let result;
         try {
             result = this.model.addProduct(product);
             this.view.updateDOM(result);
         } catch (error) {
-            this.view.showErrorMessage(error.message)
+            this.view.showErrorMessage(error.message);
         }
     }
 
@@ -22,7 +21,7 @@ export class ProductController {
             this.view.updateDOM(result);
         } catch (error) {
             // Thrown when productId is not found: "Product not found."
-            this.view.showErrorMessage(error.message)
+            this.view.showErrorMessage(error.message);
         }
     }
 
@@ -33,7 +32,7 @@ export class ProductController {
             this.view.updateDOM(result);
         } catch (error) {
             // Thrown when productId is not found: "Product not found."
-            this.view.showErrorMessage(error.message)
+            this.view.showErrorMessage(error.message);
         }
     }
 
@@ -44,7 +43,7 @@ export class ProductController {
             this.view.updateDOM(result);
         } catch (error) {
             // Thrown when productId is not found: "Product ID not found."
-            this.view.showErrorMessage(error.message)
+            this.view.showErrorMessage(error.message);
         }
     }
 
@@ -55,7 +54,7 @@ export class ProductController {
             this.view.updateDOM(result);
         } catch (error) {
             // Thrown when no products match category: "Product category not found."
-            this.view.showErrorMessage(error.message)
+            this.view.showErrorMessage(error.message);
         }
     }
 
@@ -63,35 +62,4 @@ export class ProductController {
         const result = this.model.findAllProducts();
         this.view.updateDOM(result);
     }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 } // end class

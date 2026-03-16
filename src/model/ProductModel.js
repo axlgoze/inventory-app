@@ -7,7 +7,7 @@ export class ProductModel {
      * @param {Object} storage - The storage service handling data persistence.
      */
     constructor(storage) {
-        this.storage = storage
+        this.storage = storage;
     }
 
     /**
@@ -19,7 +19,6 @@ export class ProductModel {
      * @throws {Error} If the product properties are invalid.
      */
     addProduct(product) {
-
         this.#validate(product);
 
         this.storage.addProduct(product);
@@ -28,7 +27,6 @@ export class ProductModel {
     // editProduct(productId, changes) {
     //     this.storage.editProduct(productId, changes);
     // }
-
 
     /**
      * Retrieves all products from the storage.
@@ -44,13 +42,12 @@ export class ProductModel {
      * @throws {Error} If name, price, or category is invalid.
      */
     #validate(product) {
+        if (product.name == null || product.name.trim() === '')
+            throw new Error('Valid name must be provided.');
 
-        if (product.name == null || product.name.trim() === "") throw new Error("Valid name must be provided.");
+        if (product.price == null || product.price < 0) throw new Error('Price must be positive.');
 
-        if (product.price == null || product.price < 0) throw new Error("Price must be positive.");
-
-        if (product.category == null || product.category.trim() === "") throw new Error("Category must be provided.");
-
+        if (product.category == null || product.category.trim() === '')
+            throw new Error('Category must be provided.');
     }
-
 }

@@ -1,6 +1,5 @@
 import { describe, it, expect, beforeEach } from 'vitest';
-import { LocalStorageService } from '../services/LocalStorageService'
-
+import { LocalStorageService } from '../services/LocalStorageService';
 
 describe('LocalStorageService', () => {
     let storage;
@@ -10,12 +9,9 @@ describe('LocalStorageService', () => {
         localStorage.clear();
     });
 
-
     it('should save a valid product to local Storage', () => {
         // 1. ARRANGE
         const mockProduct = { name: 'antigravity', price: 20, category: 'AI' };
-
-
 
         // 2. ACTUAR
         storage.addProduct(mockProduct);
@@ -32,15 +28,15 @@ describe('LocalStorageService', () => {
         const mockProducts = [
             { name: 'antigravity', price: 20, category: 'AI' },
             { name: 'mouse', price: 200, category: 'Tech' },
-            { name: 'popcorn gourmet', price: 90, category: 'Food' },
+            { name: 'popcorn gourmet', price: 90, category: 'Food' }
         ];
 
         // 2. ACTUAR
-        mockProducts.forEach(product => {
+        mockProducts.forEach((product) => {
             storage.addProduct(product);
         });
 
-        const products = storage.findAllProducts()
+        const products = storage.findAllProducts();
 
         // 3. OBSERVAR
         expect(products.length).toBe(3);
@@ -56,15 +52,19 @@ describe('LocalStorageService', () => {
         const productSearchedById = storage.findProductById(mockProductId);
 
         // 3. OBSERVAR
-        expect(productSearchedById).toEqual({ id: '123456', name: 'antigravity', price: 20, category: 'AI' });
+        expect(productSearchedById).toEqual({
+            id: '123456',
+            name: 'antigravity',
+            price: 20,
+            category: 'AI'
+        });
     });
 
     it('should throw an error when findProductById does not find the product ID', () => {
-
         // ACT  & OBSERVE
         expect(() => {
             storage.findProductById('12345');
-        }).toThrow("Product ID not found.");
+        }).toThrow('Product ID not found.');
     });
 
     it('should call findProductByCategory and get products filtered by category', () => {
@@ -75,11 +75,11 @@ describe('LocalStorageService', () => {
             { name: 'popcorn gourmet', price: 90, category: 'Food' },
             { name: 'coaxial cable', price: 90, category: 'Tech' },
             { name: 'chiles enogada', price: 90, category: 'Food' },
-            { name: 'vs code', price: 90, category: 'IDE' },
+            { name: 'vs code', price: 90, category: 'IDE' }
         ];
 
         // 2. ACTUAR
-        mockProducts.forEach(product => {
+        mockProducts.forEach((product) => {
             storage.addProduct(product);
         });
 
@@ -93,11 +93,10 @@ describe('LocalStorageService', () => {
     });
 
     it('should throw an error when findProductByCategory does not find the product category', () => {
-
         // ACT  & OBSERVE
         expect(() => {
             storage.findProductByCategory('Tools');
-        }).toThrow("Product category not found.");
+        }).toThrow('Product category not found.');
     });
 
     it('should call deleteProduct an delete product by ID', () => {
@@ -109,7 +108,7 @@ describe('LocalStorageService', () => {
         storage.deleteProduct('123456');
 
         // 3. OBSERVAR
-        const products = storage.findAllProducts()
+        const products = storage.findAllProducts();
         expect(products.length).toBe(0);
     });
 
@@ -117,9 +116,8 @@ describe('LocalStorageService', () => {
         // ACT  & OBSERVE
         expect(() => {
             storage.deleteProduct('Tools');
-        }).toThrow("Product not found.");
+        }).toThrow('Product not found.');
     });
-
 
     it('should call editProduct an edit name property', () => {
         // 1. ARRANGE
@@ -130,7 +128,7 @@ describe('LocalStorageService', () => {
         storage.addProduct(mockProduct);
         storage.editProduct('123456', { name: 'Claude' });
 
-        const editedProduct = storage.findAllProducts().find(p => p.id === '123456');
+        const editedProduct = storage.findAllProducts().find((p) => p.id === '123456');
 
         // 3. OBSERVAR
         expect(editedProduct.name).toBe('Claude');
@@ -142,11 +140,6 @@ describe('LocalStorageService', () => {
         // ACT  & OBSERVE
         expect(() => {
             storage.editProduct('111', updatedMockProduct);
-        }).toThrow("Product not found.");
+        }).toThrow('Product not found.');
     });
-
-
-
-
-
-})
+});
